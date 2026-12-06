@@ -128,6 +128,40 @@
   document.addEventListener('msfullscreenchange', onFsChange);
 })();
 </script>
+
+  <script>
+(function() {
+  const suggest = document.getElementById('fs-suggest-glass');
+  const suggestBtn = document.getElementById('fs-suggest-glass-btn');
+  const closeBtn = document.getElementById('fs-close-glass');
+  const exitBtn = document.getElementById('fs-exit-glass');
+
+  closeBtn.addEventListener('click', e => { e.stopPropagation(); suggest.style.display = 'none'; });
+
+  suggestBtn.addEventListener('click', function() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) elem.requestFullscreen();
+    else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    suggest.style.display = 'none';
+  });
+
+  exitBtn.addEventListener('click', function() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.msExitFullscreen) document.msExitFullscreen();
+  });
+
+  function onFsChange() {
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    exitBtn.style.display = isFs ? 'flex' : 'none';
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('msfullscreenchange', onFsChange);
+})();
+</script>
+  
   <button id="fs-anytime-btn" style="
   background: linear-gradient(120deg, #581c87, #7e22ce, #3b0764);
   color: #fff;
