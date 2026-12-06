@@ -448,6 +448,29 @@ body.dark-mode .btn {
    onmouseout="this.style.transform='translateX(-50%)'; this.style.boxShadow='0 8px 28px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.35)';">
   Try a site named Azarakhsh Book<br>(written and coded by Aria Delshad)
 </a>
+  <script>
+(function() {
+  const btn = document.querySelector('a[href="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/"]');
+  if (!btn) return;
+
+  let lastScroll = 0;
+  window.addEventListener('scroll', function() {
+    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+    if (currentScroll > lastScroll && currentScroll > 50) {
+      // پایین می‌کشی → محو کن
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+      btn.style.transform = 'translateX(-50%) translateY(-20px)';
+    } else {
+      // بالا می‌ری یا بالای صفحه هستی → نشون بده
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+      btn.style.transform = 'translateX(-50%)';
+    }
+    lastScroll = currentScroll;
+  });
+})();
+</script>
 
   
 </body>
