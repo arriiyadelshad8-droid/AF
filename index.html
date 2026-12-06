@@ -352,7 +352,6 @@ function init(){renderChats();fillProfile();fillSettings();if(state.accent)$('ac
 $('readGuide').addEventListener('click',()=>localStorage.setItem('af_onboarded','1'));
 init();
 </script>
-  <!-- دکمه تغییر تم -->
 <button id="theme-toggle-btn" style="
   position: fixed;
   top: 20px;
@@ -360,7 +359,6 @@ init();
   z-index: 99998;
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   width: 52px;
@@ -372,13 +370,15 @@ init();
   display: flex;
   align-items: center;
   justify-content: center;
-">
-  🌙
-</button>
+">🌙</button>
 
 <style>
 body.dark-mode {
-  color-scheme: dark;
+  background: #0a0a0f !important;
+  color: #ffffff !important;
+}
+body.dark-mode * {
+  color: #ffffff !important;
 }
 body.dark-mode .sidebar,
 body.dark-mode .workspace,
@@ -386,19 +386,41 @@ body.dark-mode [class*="sidebar"],
 body.dark-mode [class*="workspace"],
 body.dark-mode .chat-container,
 body.dark-mode .chat-area,
-body.dark-mode [class*="chat"] {
-  background: rgba(20, 20, 40, 0.45) !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  color: #e8e8f0 !important;
+body.dark-mode [class*="chat-box"],
+body.dark-mode [class*="main"] {
+  background: #111118 !important;
+  border-color: #333 !important;
 }
-body.dark-mode * {
-  color: #e8e8f0;
+/* حباب کاربر → سفید */
+body.dark-mode [class*="user-message"],
+body.dark-mode .user-bubble,
+body.dark-mode .message.user,
+body.dark-mode [class*="own"] {
+  background: #ffffff !important;
+  color: #111 !important;
+  border-radius: 18px 18px 4px 18px !important;
+}
+/* حباب هوش مصنوعی → طوسی موج‌دار */
+body.dark-mode [class*="ai-message"],
+body.dark-mode .ai-bubble,
+body.dark-mode .message.ai,
+body.dark-mode [class*="assistant"] {
+  background: linear-gradient(135deg, #4a4a55, #6b6b78, #5a5a66) !important;
+  background-size: 200% 200% !important;
+  animation: wave-gray 6s ease infinite !important;
+  color: #ffffff !important;
+  border-radius: 18px 18px 18px 4px !important;
+}
+@keyframes wave-gray {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 body.dark-mode button,
 body.dark-mode .btn {
-  background: rgba(80, 100, 180, 0.4) !important;
+  background: #222230 !important;
   color: #fff !important;
-  border-color: rgba(255,255,255,0.25) !important;
+  border-color: #444 !important;
 }
 </style>
 
@@ -419,58 +441,65 @@ body.dark-mode .btn {
   });
 })();
 </script>
-  
-<!-- دکمه شیشه‌ای لینک به سایت آذرخش - بالای صفحه -->
-<a href="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/" target="_blank" style="
+
+  <!-- دکمه شیشه‌ای لینک به سایت آذرخش + ضربدر -->
+<div id="azarakhsh-link-box" style="
   position: fixed;
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 99997;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 16px;
-  padding: 10px 20px;
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
+  padding: 8px 12px 8px 16px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.35);
-  font-family: system-ui, sans-serif;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-  max-width: 340px;
-  line-height: 1.4;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-" onmouseover="this.style.transform='translateX(-50%) translateY(2px)'; this.style.boxShadow='0 12px 36px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4)';"
-   onmouseout="this.style.transform='translateX(-50%)'; this.style.boxShadow='0 8px 28px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.35)';">
-  Try a site named Azarakhsh Book<br>(written and coded by Aria Delshad)
-</a>
-  <script>
-(function() {
-  const btn = document.querySelector('a[href="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/"]');
-  if (!btn) return;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+">
+  <a href="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/" target="_blank" style="
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    line-height: 1.4;
+  ">
+    Try a site named Azarakhsh Book<br>(written and coded by Aria Delshad)
+  </a>
+  <button id="azarakhsh-close" style="
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    backdrop-filter: blur(6px);
+  ">×</button>
+</div>
 
-  let lastScroll = 0;
-  window.addEventListener('scroll', function() {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-    if (currentScroll > lastScroll && currentScroll > 50) {
-      // پایین می‌کشی → محو کن
-      btn.style.opacity = '0';
-      btn.style.pointerEvents = 'none';
-      btn.style.transform = 'translateX(-50%) translateY(-20px)';
-    } else {
-      // بالا می‌ری یا بالای صفحه هستی → نشون بده
-      btn.style.opacity = '1';
-      btn.style.pointerEvents = 'auto';
-      btn.style.transform = 'translateX(-50%)';
-    }
-    lastScroll = currentScroll;
-  });
-})();
+<script>
+document.getElementById('azarakhsh-close').addEventListener('click', function() {
+  const box = document.getElementById('azarakhsh-link-box');
+  box.style.opacity = '0';
+  box.style.transform = 'translateX(-50%) translateY(-15px)';
+  box.style.pointerEvents = 'none';
+  setTimeout(() => box.style.display = 'none', 300);
+});
 </script>
+  
+  
+
 
   
 </body>
