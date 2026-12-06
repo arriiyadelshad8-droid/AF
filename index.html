@@ -232,49 +232,6 @@ body, html {
    <div class="brandmark">AF</div><div><h2 id="viewTitle">Chat with AF</h2><div class="sub" id="viewSubtitle">Your personal AI assistant</div></div>
    <div class="online"><span class="dot"></span>Ready</div>
   </div>
-   <script>
-document.addEventListener('DOMContentLoaded', function() {
-  // حذف هر کلاس selected یا active از چت‌ها
-  document.querySelectorAll('.chat-item, .chat, [class*="chat-item"], .selected, .active').forEach(el => {
-    el.classList.remove('selected', 'active', 'current');
-  });
-
-  // پیدا کردن باکس چت و نمایش پیام راهنما
-  const chatBox = document.querySelector('.chat-container, .chat-area, .messages, [class*="chat-box"], .main-content') 
-                  || document.querySelector('main') 
-                  || document.body;
-
-  // اگر قبلاً پیامی بوده، پاکش کن و پیام جدید بذار
-  const placeholder = document.createElement('div');
-  placeholder.id = 'no-chat-placeholder';
-  placeholder.style.cssText = `
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    color: rgba(255,255,255,0.85);
-    font-size: 18px;
-    font-weight: 500;
-    text-align: center;
-    padding: 40px;
-    font-family: system-ui, sans-serif;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-  `;
-  placeholder.textContent = 'No chat selected. Please select one or start a new chat.';
-
-  // پاک کردن محتوای قبلی باکس چت (اختیاری - اگر نخواستی کامنت کن)
-  // chatBox.innerHTML = '';
-  chatBox.appendChild(placeholder);
-
-  // وقتی کاربر روی یک چت کلیک کرد، پیام راهنما حذف بشه
-  document.querySelectorAll('.chat-item, [class*="chat-item"]').forEach(item => {
-    item.addEventListener('click', function() {
-      const ph = document.getElementById('no-chat-placeholder');
-      if (ph) ph.remove();
-    });
-  });
-});
-                                                                                                   </script>
    
   <section class="view active" id="chatView">
    <div class="messages" id="messages"></div>
