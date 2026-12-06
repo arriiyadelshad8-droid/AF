@@ -6,6 +6,129 @@
 <meta name="theme-color" content="#bceaff">
 <title>A.F | Artificial Friend</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23b9ffff'/%3E%3Cstop offset='1' stop-color='%23009ce8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Ctext x='50' y='64' font-size='36' text-anchor='middle' fill='white' font-family='Arial'%3EAF%3C/text%3E%3C/svg%3E">
+  <style>
+#fs-suggest-glass {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  padding: 16px 20px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.4);
+  animation: glass-float 4s ease-in-out infinite;
+}
+@keyframes glass-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+#fs-suggest-glass-btn {
+  background: linear-gradient(135deg, rgba(100, 200, 255, 0.7), rgba(80, 160, 255, 0.8));
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 14px;
+  padding: 14px 26px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(100, 180, 255, 0.4);
+  font-family: system-ui, sans-serif;
+  min-width: 200px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+#fs-short-text-glass {
+  color: rgba(255,255,255,0.95);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+#fs-close-glass {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+#fs-exit-glass {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  align-items: center;
+  justify-content: center;
+}
+</style>
+
+<div id="fs-suggest-glass">
+  <button id="fs-close-glass">×</button>
+  <button id="fs-suggest-glass-btn">Enter Fullscreen?</button>
+  <div id="fs-short-text-glass">Fullscreen</div>
+</div>
+<button id="fs-exit-glass">✕</button>
+
+<script>
+(function() {
+  const suggest = document.getElementById('fs-suggest-glass');
+  const suggestBtn = document.getElementById('fs-suggest-glass-btn');
+  const closeBtn = document.getElementById('fs-close-glass');
+  const exitBtn = document.getElementById('fs-exit-glass');
+
+  closeBtn.addEventListener('click', e => { e.stopPropagation(); suggest.style.display = 'none'; });
+
+  suggestBtn.addEventListener('click', function() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) elem.requestFullscreen();
+    else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    suggest.style.display = 'none';
+  });
+
+  exitBtn.addEventListener('click', function() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if (document.msExitFullscreen) document.msExitFullscreen();
+  });
+
+  function onFsChange() {
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    exitBtn.style.display = isFs ? 'flex' : 'none';
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('msfullscreenchange', onFsChange);
+})();
+</script>
+  
 <style>
 *{box-sizing:border-box} :root{--ink:#173d61;--muted:#66839b;--blue:#36b9f4;--blue2:#8ddfff;--green:#9debd5;--orange:#ffc49c;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.78);--shadow:0 12px 35px rgba(57,119,153,.14);--radius:28px}
 body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 5% 8%,rgba(70,190,255,.38),transparent 40%),radial-gradient(ellipse at 95% 85%,rgba(255,165,116,.43),transparent 43%),linear-gradient(110deg,#bceaff 0%,#d8f6e9 49%,#ffe0c9 100%);background-attachment:fixed;overflow-x:hidden}
@@ -27,6 +150,59 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}bu
 .modalback{position:fixed;inset:0;background:#234b6570;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{width:min(590px,100%);max-height:90vh;overflow:auto;padding:27px;border-radius:30px;background:linear-gradient(145deg,#effbfff2,#fff1e8f2);border:1px solid white;box-shadow:0 25px 80px #234d6750}.modal h1,.modal h2{margin:0 0 10px}.modal .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.modal .actions button{min-width:105px}.welcome{text-align:center}.welcome .brandmark{width:94px;height:94px;font-size:35px;margin:0 auto 18px}.guide{background:#ffffff88;border:1px solid white;border-radius:20px;padding:16px;text-align:left;line-height:1.65;color:#42637e;margin:17px 0}.guide strong{color:#214b70}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#194968;color:white;padding:12px 18px;border-radius:20px;box-shadow:var(--shadow);z-index:50;display:none;max-width:90%;text-align:center}.toast.show{display:block}.imagepreview{max-width:100%;border-radius:20px;border:3px solid white;box-shadow:var(--shadow);margin-top:14px}.profilebtn{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid white;background:#ffffff70;border-radius:28px}
 @media(max-width:900px){.layout{grid-template-columns:235px minmax(0,1fr);margin:0 12px 30px}.topbar{margin:10px 12px}.sidebar{padding:13px 10px}.mainhead{padding:13px}.messages{padding:15px 12px}.message{max-width:95%}}
 @media(max-width:680px){.topbar{height:70px;padding:8px 12px}.brand{font-size:17px}.brandmark{width:47px;height:47px}.layout{display:block;margin:0 9px 25px;min-height:calc(100vh - 95px)}.sidebar{display:none;min-height:auto;margin-bottom:10px}.sidebar.mobileopen{display:flex}.main{min-height:calc(100vh - 100px)}.mainhead h2{font-size:18px}.online{font-size:12px;padding:8px}.messages{min-height:350px}.toolgrid,.settingsgrid{grid-template-columns:1fr}.page{padding:18px}.message{max-width:100%}.bubble{font-size:14px;padding:13px}.composer{padding:9px}.filehint{display:none}}
+  /* جلوگیری از کش آمدن سایدبار وقتی چت بلند می‌شه */
+body, html {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* سایدبار اصلی (Workspace / Chats) */
+.sidebar, .workspace, [class*="sidebar"], [class*="workspace"] {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow-y: auto !important;
+  position: sticky !important;
+  top: 0 !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.2);
+}
+
+/* ناحیه چت اصلی */
+.chat-container, .chat-area, .main-chat, [class*="chat-box"], [class*="messages"] {
+  height: calc(100vh - 140px) !important; /* تنظیم کن بر اساس ارتفاع هدر و نوار پایین */
+  max-height: calc(100vh - 140px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* اسکرول‌بار شیشه‌ای و زیبا */
+.sidebar::-webkit-scrollbar,
+.chat-container::-webkit-scrollbar,
+[class*="chat"]::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-track,
+.chat-container::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb,
+.chat-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+.sidebar::-webkit-scrollbar-thumb:hover,
+.chat-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.55);
+}
 </style>
 </head>
 <body>
@@ -56,6 +232,50 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}bu
    <div class="brandmark">AF</div><div><h2 id="viewTitle">Chat with AF</h2><div class="sub" id="viewSubtitle">Your personal AI assistant</div></div>
    <div class="online"><span class="dot"></span>Ready</div>
   </div>
+   <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // حذف هر کلاس selected یا active از چت‌ها
+  document.querySelectorAll('.chat-item, .chat, [class*="chat-item"], .selected, .active').forEach(el => {
+    el.classList.remove('selected', 'active', 'current');
+  });
+
+  // پیدا کردن باکس چت و نمایش پیام راهنما
+  const chatBox = document.querySelector('.chat-container, .chat-area, .messages, [class*="chat-box"], .main-content') 
+                  || document.querySelector('main') 
+                  || document.body;
+
+  // اگر قبلاً پیامی بوده، پاکش کن و پیام جدید بذار
+  const placeholder = document.createElement('div');
+  placeholder.id = 'no-chat-placeholder';
+  placeholder.style.cssText = `
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: rgba(255,255,255,0.85);
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    padding: 40px;
+    font-family: system-ui, sans-serif;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  `;
+  placeholder.textContent = 'No chat selected. Please select one or start a new chat.';
+
+  // پاک کردن محتوای قبلی باکس چت (اختیاری - اگر نخواستی کامنت کن)
+  // chatBox.innerHTML = '';
+  chatBox.appendChild(placeholder);
+
+  // وقتی کاربر روی یک چت کلیک کرد، پیام راهنما حذف بشه
+  document.querySelectorAll('.chat-item, [class*="chat-item"]').forEach(item => {
+    item.addEventListener('click', function() {
+      const ph = document.getElementById('no-chat-placeholder');
+      if (ph) ph.remove();
+    });
+  });
+});
+                                                                                                   </script>
+   
   <section class="view active" id="chatView">
    <div class="messages" id="messages"></div>
    <div class="composerwrap">
