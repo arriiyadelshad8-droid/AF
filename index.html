@@ -346,25 +346,6 @@ function init(){renderChats();fillProfile();fillSettings();if(state.accent)$('ac
 $('readGuide').addEventListener('click',()=>localStorage.setItem('af_onboarded','1'));
 init();
 </script>
-<button id="theme-toggle-btn" style="
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 99998;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  font-size: 22px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-">🌙</button>
 
 <style>
 body.dark-mode {
@@ -475,7 +456,103 @@ document.getElementById('azarakhsh-close').addEventListener('click', function() 
 </script>
   
   
+<!-- دکمه تم دارک/روشن -->
+<button id="af-theme-toggle" style="
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 99999;
+  background: rgba(30, 40, 70, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(100, 160, 255, 0.4);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+">🌙</button>
 
+<style>
+body.af-dark {
+  background: #0d1520 !important;
+  color: #e0e8f0 !important;
+}
+body.af-dark * {
+  color: #e0e8f0 !important;
+}
+body.af-dark .sidebar,
+body.af-dark [class*="sidebar"],
+body.af-dark [class*="workspace"],
+body.af-dark aside {
+  background: linear-gradient(180deg, #0f1c2e, #0a1422) !important;
+  border-color: #1e3a5f !important;
+}
+body.af-dark main,
+body.af-dark [class*="main"],
+body.af-dark [class*="content"],
+body.af-dark .chat-container,
+body.af-dark [class*="chat-area"] {
+  background: #0f1a28 !important;
+  border-color: #1e3a5f !important;
+}
+body.af-dark [class*="card"],
+body.af-dark [class*="panel"],
+body.af-dark [class*="box"],
+body.af-dark button,
+body.af-dark .btn {
+  background: rgba(20, 35, 60, 0.85) !important;
+  border-color: #2a4a7a !important;
+  color: #d0e0f0 !important;
+}
+body.af-dark header,
+body.af-dark [class*="header"],
+body.af-dark [class*="top"] {
+  background: #0a121c !important;
+  border-color: #1e3a5f !important;
+}
+body.af-dark input,
+body.af-dark textarea,
+body.af-dark select {
+  background: #152030 !important;
+  color: #e0e8f0 !important;
+  border-color: #2a4a7a !important;
+}
+body.af-dark [class*="user-message"],
+body.af-dark .user {
+  background: #2a4a7a !important;
+  color: #fff !important;
+}
+body.af-dark [class*="ai-message"],
+body.af-dark .assistant,
+body.af-dark [class*="af-message"] {
+  background: #1a2a40 !important;
+  color: #e0e8f0 !important;
+}
+</style>
+
+<script>
+(function() {
+  const btn = document.getElementById('af-theme-toggle');
+  const saved = localStorage.getItem('af-theme');
+  if (saved === 'dark') {
+    document.body.classList.add('af-dark');
+    btn.textContent = '☀️';
+  }
+
+  btn.addEventListener('click', function() {
+    document.body.classList.toggle('af-dark');
+    const isDark = document.body.classList.contains('af-dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('af-theme', isDark ? 'dark' : 'light');
+  });
+})();
+</script>
+  
 
   
 </body>
