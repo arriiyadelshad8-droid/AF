@@ -129,53 +129,7 @@
 })();
 </script>
 
-  <script>
-(function() {
-  const suggest = document.getElementById('fs-suggest-glass');
-  const suggestBtn = document.getElementById('fs-suggest-glass-btn');
-  const closeBtn = document.getElementById('fs-close-glass');
-  const exitBtn = document.getElementById('fs-exit-glass');
 
-  closeBtn.addEventListener('click', e => { e.stopPropagation(); suggest.style.display = 'none'; });
-
-  suggestBtn.addEventListener('click', function() {
-    const elem = document.documentElement;
-    if (elem.requestFullscreen) elem.requestFullscreen();
-    else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
-    else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
-    suggest.style.display = 'none';
-  });
-
-  exitBtn.addEventListener('click', function() {
-    if (document.exitFullscreen) document.exitFullscreen();
-    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    else if (document.msExitFullscreen) document.msExitFullscreen();
-  });
-
-  function onFsChange() {
-    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
-    exitBtn.style.display = isFs ? 'flex' : 'none';
-  }
-  document.addEventListener('fullscreenchange', onFsChange);
-  document.addEventListener('webkitfullscreenchange', onFsChange);
-  document.addEventListener('msfullscreenchange', onFsChange);
-})();
-</script>
-  
-  <button id="fs-anytime-btn" style="
-  background: linear-gradient(120deg, #581c87, #7e22ce, #3b0764);
-  color: #fff;
-  border: 1px solid #c084fc;
-  border-radius: 14px;
-  padding: 12px 22px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 0 16px #a855f766;
-  font-family: Tahoma, sans-serif;
-">
-  فول اسکرین
-</button>
 <style>
 *{box-sizing:border-box} :root{--ink:#173d61;--muted:#66839b;--blue:#36b9f4;--blue2:#8ddfff;--green:#9debd5;--orange:#ffc49c;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.78);--shadow:0 12px 35px rgba(57,119,153,.14);--radius:28px}
 body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 5% 8%,rgba(70,190,255,.38),transparent 40%),radial-gradient(ellipse at 95% 85%,rgba(255,165,116,.43),transparent 43%),linear-gradient(110deg,#bceaff 0%,#d8f6e9 49%,#ffe0c9 100%);background-attachment:fixed;overflow-x:hidden}
@@ -470,24 +424,6 @@ body.dark-mode .btn {
   border-color: #444 !important;
 }
 </style>
-
-<script>
-(function() {
-  const btn = document.getElementById('theme-toggle-btn');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark') {
-    document.body.classList.add('dark-mode');
-    btn.textContent = '☀️';
-  }
-
-  btn.addEventListener('click', function() {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    btn.textContent = isDark ? '☀️' : '🌙';
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  });
-})();
-</script>
 
   <!-- دکمه شیشه‌ای لینک به سایت آذرخش + ضربدر -->
 <div id="azarakhsh-link-box" style="
